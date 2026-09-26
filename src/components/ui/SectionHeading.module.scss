@@ -1,0 +1,45 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  &[data-align="right"] {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+}
+
+.line {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}

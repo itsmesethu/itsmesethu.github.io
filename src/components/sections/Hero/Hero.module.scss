@@ -1,0 +1,165 @@
+@use "../../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 5rem;
+}
+
+.scene {
+  position: absolute;
+  top: 50%;
+  right: -8%;
+  translate: 0 -50%;
+  width: min(60vw, 900px);
+  height: min(60vw, 900px);
+  pointer-events: none;
+  opacity: 0.9;
+
+  @include until(lg) {
+    right: -20%;
+    width: 90vw;
+    height: 90vw;
+  }
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 78% 30%, var(--color-glow), transparent 70%),
+    radial-gradient(40% 40% at 10% 85%, var(--color-glow), transparent 70%);
+  opacity: 0.5;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.greeting {
+  @include eyebrow;
+  margin-bottom: 0.75rem;
+}
+
+.name {
+  margin: 0;
+}
+
+.nameClip {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-style: italic;
+  font-size: clamp(4rem, 15vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--color-foreground);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.5rem;
+}
+
+.titleLine {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.statement {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.socials {
+  display: flex;
+  gap: 1.5rem;
+
+  a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    transition: color var(--transition-fast);
+
+    @include hover-only {
+      &:hover {
+        color: var(--color-foreground);
+      }
+    }
+  }
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+
+  @include until(sm) {
+    display: none;
+  }
+}
+
+.scrollLine {
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(to bottom, var(--color-muted), transparent);
+  animation: scrollPulse 2.2s var(--ease-in-out) infinite;
+}
+
+.scrollLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(0.55);
+    opacity: 1;
+  }
+}
+
+@include reduced-motion {
+  .scrollLine {
+    animation: none;
+  }
+}

@@ -1,0 +1,82 @@
+@use "sass:map";
+
+$breakpoints: (
+  xs: 400px,
+  sm: 640px,
+  md: 860px,
+  lg: 1120px,
+  xl: 1440px,
+  xxl: 1760px,
+);
+
+@mixin from($name) {
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+@mixin until($name) {
+  @media (max-width: (map.get($breakpoints, $name) - 1px)) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+@mixin section-padding {
+  padding-block: var(--section-spacing);
+}
+
+@mixin hover-only {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin touch-only {
+  @media (hover: none), (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color var(--transition-fast), outline-offset var(--transition-fast);
+
+  &:focus-visible {
+    outline-color: var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}

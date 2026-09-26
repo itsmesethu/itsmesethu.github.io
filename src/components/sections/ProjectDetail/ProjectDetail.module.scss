@@ -1,0 +1,143 @@
+@use "../../../styles/mixins" as *;
+
+.detail {
+  padding-top: clamp(7rem, 12vw, 9rem);
+  padding-bottom: var(--section-spacing);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.back {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  transition: color var(--transition-fast);
+
+  @include hover-only {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.header {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.company {
+  @include eyebrow;
+  margin-bottom: 0.75rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+}
+
+.visualWrap {
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.visual {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+
+  @include from(lg) {
+    grid-template-columns: 1.5fr 0.7fr;
+    gap: 4rem;
+  }
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--color-muted);
+  max-width: 42rem;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.metaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.metaLabel {
+  @include eyebrow;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+}
+
+.nextWrap {
+  margin-top: clamp(4rem, 9vw, 6rem);
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  @include hover-only {
+    &:hover .nextName {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.nextLabel {
+  @include eyebrow;
+}
+
+.nextName {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  transition: color var(--transition-fast);
+}

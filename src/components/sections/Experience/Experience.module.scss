@@ -1,0 +1,137 @@
+@use "../../../styles/mixins" as *;
+
+.experience {
+  position: relative;
+  @include section-padding;
+  border-top: 1px solid var(--color-border);
+}
+
+.track {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.trackLine {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0;
+  width: 1px;
+
+  @include from(md) {
+    left: 0.5px;
+  }
+}
+
+.trackLineBg,
+.trackLineFill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.trackLineBg {
+  background-color: var(--color-border);
+}
+
+.trackLineFill {
+  background-color: var(--color-accent);
+  transform-origin: top;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vw, 5.5rem);
+}
+
+.item {
+  position: relative;
+  padding-left: clamp(2rem, 5vw, 3.5rem);
+  opacity: 0.45;
+  transition: opacity var(--transition-slow);
+  max-width: 46rem;
+
+  &[data-active="true"] {
+    opacity: 1;
+  }
+}
+
+.marker {
+  position: absolute;
+  top: 0.35rem;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  border: 1.5px solid var(--color-muted);
+  transition: border-color var(--transition-normal), background-color var(--transition-normal);
+}
+
+.item[data-active="true"] .marker {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.timeline,
+.location {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.location {
+  color: var(--color-muted);
+
+  &::before {
+    content: "· ";
+  }
+}
+
+.company {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 480;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  margin-top: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.responsibilities {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+
+  li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 4px;
+      height: 1px;
+      background-color: var(--color-muted);
+    }
+  }
+}

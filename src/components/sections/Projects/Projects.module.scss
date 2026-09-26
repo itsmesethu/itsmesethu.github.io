@@ -1,0 +1,9 @@
+.projects {
+  position: relative;
+  padding-top: var(--section-spacing);
+  border-top: 1px solid var(--color-border);
+}
+
+.showcase {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}

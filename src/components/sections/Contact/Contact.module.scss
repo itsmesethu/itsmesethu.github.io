@@ -1,0 +1,124 @@
+@use "../../../styles/mixins" as *;
+
+.contact {
+  position: relative;
+  @include section-padding;
+  border-top: 1px solid var(--color-border);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(3rem, 8vw, 5rem);
+
+  @include from(lg) {
+    grid-template-columns: 1.2fr 0.9fr;
+    align-items: start;
+  }
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.eyebrow {
+  @include eyebrow;
+}
+
+.prompt {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--color-muted);
+}
+
+.statement {
+  margin: 0.5rem 0 1.5rem;
+}
+
+.statementLine {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 480;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  input,
+  textarea {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-foreground);
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color var(--transition-fast);
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+  }
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.submit {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-accent-foreground);
+  background-color: var(--color-accent);
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-lg);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  @include hover-only {
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.statusMessage {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  min-height: 1.2em;
+}

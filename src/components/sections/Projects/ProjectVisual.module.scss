@@ -1,0 +1,107 @@
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--color-muted);
+}
+
+.frame {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.blockMuted {
+  fill: var(--color-muted);
+  opacity: 0.35;
+}
+
+.blockFaint {
+  fill: var(--color-muted);
+  opacity: 0.18;
+}
+
+.blockAccent {
+  fill: var(--color-accent);
+  opacity: 0.85;
+}
+
+.card {
+  fill: var(--color-muted);
+  opacity: 0.18;
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.pillAccent {
+  fill: var(--color-accent);
+  opacity: 0.85;
+}
+
+.flagRow {
+  fill: var(--color-accent);
+  opacity: 0.16;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.ringFaint {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 6;
+}
+
+.ringAccent {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 300px 90px;
+}
+
+.grid {
+  opacity: 0.25;
+}
+
+.ringAccentDashed {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  opacity: 0.7;
+}
+
+.dotAccent {
+  fill: var(--color-accent);
+}
+
+.crosshair {
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.badge {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  opacity: 0.6;
+}

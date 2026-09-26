@@ -1,0 +1,246 @@
+@use "../styles/mixins" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: color-mix(in srgb, var(--color-background) 55%, transparent);
+  backdrop-filter: blur(20px) saturate(120%);
+}
+
+.panel {
+  width: 100%;
+  max-width: 460px;
+  max-height: min(720px, 88vh);
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-background-elevated);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.9rem;
+  padding: 1.75rem;
+
+  @include from(sm) {
+    padding: 2.25rem;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 480;
+}
+
+.close {
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+
+  span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 1.2px;
+    background-color: var(--color-foreground);
+
+    &:first-child {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    &:last-child {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  }
+
+  @include hover-only {
+    &:hover {
+      border-color: var(--color-accent);
+    }
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: opacity var(--transition-fast);
+
+  &[data-disabled="true"] {
+    opacity: 0.4;
+  }
+}
+
+.sectionLabel {
+  @include eyebrow;
+}
+
+.presetGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.presetCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+
+  &[data-active="true"] {
+    border-color: var(--color-accent);
+  }
+
+  @include hover-only {
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.swatch {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.swatchAccent {
+  width: 46%;
+  height: 46%;
+  border-top-left-radius: 100%;
+}
+
+.presetLabel {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+  color: var(--color-muted);
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.25rem;
+  gap: 0.25rem;
+
+  button {
+    flex: 1;
+    padding: 0.5rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+
+    &[data-active="true"] {
+      background-color: var(--color-surface);
+      color: var(--color-foreground);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.customHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resetButton {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+
+  @include hover-only {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.customGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.colorRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.15rem;
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.colorLabel {
+  font-size: 0.85rem;
+  color: var(--color-foreground);
+}
+
+.colorInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  input[type="color"] {
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    padding: 0;
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    &::-webkit-color-swatch {
+      border: none;
+      border-radius: 50%;
+    }
+  }
+}
+
+.colorHex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  min-width: 5ch;
+}

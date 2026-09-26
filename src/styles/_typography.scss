@@ -1,0 +1,74 @@
+@use "mixins" as *;
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01" 1, "cv01" 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-size: clamp(3.2rem, 9vw, 8.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+
+.text-heading-lg {
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.text-heading-md {
+  font-family: var(--font-display);
+  font-weight: 480;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.text-body-lg {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.6;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.text-body {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.text-eyebrow {
+  @include eyebrow;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-foreground);
+}

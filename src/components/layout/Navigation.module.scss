@@ -1,0 +1,189 @@
+@use "../../styles/mixins" as *;
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.35rem var(--container-padding);
+  transition: padding var(--transition-normal), background-color var(--transition-normal),
+    border-color var(--transition-normal);
+  border-bottom: 1px solid transparent;
+
+  &[data-scrolled="true"] {
+    padding-block: 0.9rem;
+    background-color: color-mix(in srgb, var(--color-background) 72%, transparent);
+    backdrop-filter: blur(16px);
+    border-bottom-color: var(--color-border);
+  }
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-foreground);
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+
+  @include hover-only {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.links {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--color-surface) 65%, transparent);
+
+  @include from(md) {
+    display: flex;
+  }
+}
+
+.link {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: color var(--transition-fast);
+
+  &[data-active="true"] {
+    color: var(--color-foreground);
+  }
+
+  @include hover-only {
+    &:hover {
+      color: var(--color-foreground);
+    }
+  }
+}
+
+.activeDot {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 50%;
+  translate: -50% 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.themeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  background-color: color-mix(in srgb, var(--color-surface) 65%, transparent);
+  transition: border-color var(--transition-fast), transform var(--transition-fast), color var(--transition-fast);
+
+  @include hover-only {
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: rotate(24deg);
+    }
+  }
+}
+
+.menuToggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: color-mix(in srgb, var(--color-surface) 65%, transparent);
+
+  @include from(md) {
+    display: none;
+  }
+
+  span {
+    display: block;
+    width: 16px;
+    height: 1.4px;
+    background-color: var(--color-foreground);
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  &[data-open="true"] {
+    span:first-child {
+      transform: translateY(3.2px) rotate(45deg);
+    }
+    span:last-child {
+      transform: translateY(-3.2px) rotate(-45deg);
+    }
+  }
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-nav) - 1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3rem;
+  padding: var(--container-padding);
+  background-color: var(--color-background);
+
+  @include from(md) {
+    display: none;
+  }
+}
+
+.mobileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  li button {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 11vw, 3rem);
+    font-weight: 480;
+    color: var(--color-foreground);
+    letter-spacing: -0.02em;
+  }
+}
+
+.mobileThemeButton {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+}
