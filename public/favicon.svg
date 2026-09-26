@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="fv-rg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#d4cbbf" stop-opacity="0"/>
+      <stop offset="14%"  stop-color="#d4cbbf" stop-opacity="0.75"/>
+      <stop offset="42%"  stop-color="#ede8e0" stop-opacity="1"/>
+      <stop offset="58%"  stop-color="#ede8e0" stop-opacity="1"/>
+      <stop offset="86%"  stop-color="#d4cbbf" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#d4cbbf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fv-rg-back" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#a09890" stop-opacity="0"/>
+      <stop offset="18%"  stop-color="#a09890" stop-opacity="0.35"/>
+      <stop offset="50%"  stop-color="#b8b0a8" stop-opacity="0.5"/>
+      <stop offset="82%"  stop-color="#a09890" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a09890" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fv-mfront">
+      <rect width="200" height="200" fill="white"/>
+      <circle cx="100" cy="100" r="35" fill="black"/>
+    </mask>
+    <mask id="fv-mback">
+      <rect width="200" height="200" fill="black"/>
+      <rect x="0" y="0" width="200" height="99" fill="white"/>
+      <circle cx="100" cy="100" r="35" fill="black"/>
+    </mask>
+    <filter id="fv-sglow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fv-rglow" x="-20%" y="-300%" width="140%" height="700%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark background disc -->
+  <circle cx="100" cy="100" r="100" fill="#0d0d0d"/>
+
+  <!-- Back ring -->
+  <ellipse cx="100" cy="100" rx="72" ry="13"
+    stroke="url(#fv-rg-back)" stroke-width="6" fill="none" mask="url(#fv-mback)"/>
+  <ellipse cx="100" cy="100" rx="58" ry="10"
+    stroke="url(#fv-rg-back)" stroke-width="3" fill="none" mask="url(#fv-mback)" opacity="0.6"/>
+
+  <!-- Planet -->
+  <circle cx="100" cy="100" r="34"
+    stroke="#ede8e0" stroke-width="1.1" fill="none" opacity="0.38"/>
+  <path d="M 74 78 A 34 34 0 0 1 88 66"
+    stroke="#ede8e0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.25"/>
+
+  <!-- Front ring -->
+  <ellipse cx="100" cy="100" rx="72" ry="13"
+    stroke="url(#fv-rg)" stroke-width="6" fill="none"
+    mask="url(#fv-mfront)" filter="url(#fv-rglow)"/>
+  <ellipse cx="100" cy="100" rx="58" ry="10"
+    stroke="url(#fv-rg)" stroke-width="3" fill="none"
+    mask="url(#fv-mfront)" opacity="0.5"/>
+
+  <!-- S -->
+  <path d="M 116 75 C 116 67, 110 62, 101 62 C 91 62, 83 67, 83 75
+           C 83 82, 89 86, 97 90 C 106 94, 117 99, 117 109
+           C 117 119, 109 126, 99 126 C 89 126, 82 120, 82 113"
+    stroke="#ede8e0" stroke-width="5" stroke-linecap="round"
+    fill="none" opacity="0.14"/>
+  <path d="M 116 75 C 116 67, 110 62, 101 62 C 91 62, 83 67, 83 75
+           C 83 82, 89 86, 97 90 C 106 94, 117 99, 117 109
+           C 117 119, 109 126, 99 126 C 89 126, 82 120, 82 113"
+    stroke="#ede8e0" stroke-width="3.8" stroke-linecap="round"
+    fill="none" filter="url(#fv-sglow)" opacity="0.96"/>
+  <path d="M 109 63 L 116 64"
+    stroke="#ede8e0" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.72"/>
+  <path d="M 90 126 L 82 125"
+    stroke="#ede8e0" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.72"/>
+</svg>

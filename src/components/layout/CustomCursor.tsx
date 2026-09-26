@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { motion, useMotionValue } from "motion/react";
+import { useEffect, useRef } from "react";
 import { useIsTouchDevice } from "@/lib/hooks/useMediaQuery";
 import { useCursor } from "@/components/layout/CursorContext";
 import styles from "./CustomCursor.module.scss";
@@ -9,51 +9,58 @@ import styles from "./CustomCursor.module.scss";
 export function CustomCursor() {
   const isTouch = useIsTouchDevice();
   const { variant, label } = useCursor();
-  const [visible, setVisible] = useState(false);
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const springConfig = { stiffness: 500, damping: 40, mass: 0.6 };
-  const springX = useSpring(x, springConfig);
-  const springY = useSpring(y, springConfig);
+  const opacity = useMotionValue(0);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isTouch) return;
     document.documentElement.setAttribute("data-cursor", "custom");
 
-    const handleMove = (e: MouseEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-      if (!visible) setVisible(true);
-    };
-    const handleLeave = () => setVisible(false);
+    let rafId: number;
 
-    window.addEventListener("mousemove", handleMove);
+    const handleMove = (e: MouseEvent) => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        x.set(e.clientX);
+        y.set(e.clientY);
+        opacity.set(1);
+      });
+    };
+    const handleLeave = () => opacity.set(0);
+    const handleEnter = () => opacity.set(1);
+
+    window.addEventListener("mousemove", handleMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", handleLeave);
+    document.documentElement.addEventListener("mouseenter", handleEnter);
 
     return () => {
       document.documentElement.removeAttribute("data-cursor");
+      cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", handleMove);
       document.documentElement.removeEventListener("mouseleave", handleLeave);
+      document.documentElement.removeEventListener("mouseenter", handleEnter);
     };
-  }, [isTouch, visible, x, y]);
+  }, [isTouch, x, y, opacity]);
 
   if (isTouch) return null;
 
+  const ringSize = variant === "default" ? 8 : variant === "drag" ? 88 : 64;
+
   return (
     <motion.div
+      ref={cursorRef}
       className={styles.cursor}
       data-variant={variant}
       aria-hidden="true"
-      style={{ x: springX, y: springY, opacity: visible ? 1 : 0 }}
+      style={{ x, y, opacity }}
     >
       <motion.div
         className={styles.ring}
-        animate={{
-          width: variant === "default" ? 8 : variant === "drag" ? 88 : 64,
-          height: variant === "default" ? 8 : variant === "drag" ? 88 : 64,
-        }}
-        transition={{ type: "spring", stiffness: 300, damping: 26 }}
+        animate={{ width: ringSize, height: ringSize }}
+        transition={{ type: "spring", stiffness: 400, damping: 30, mass: 0.5 }}
       >
         {label ? <span className={styles.label}>{label}</span> : null}
       </motion.div>

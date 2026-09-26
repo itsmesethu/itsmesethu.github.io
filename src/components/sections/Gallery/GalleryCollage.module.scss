@@ -1,0 +1,234 @@
+@use "../../../styles/mixins" as *;
+
+// ── Masonry collage ────────────────────────────────────────────────────────────
+
+.grid {
+  columns: 1;
+  column-gap: 0.9rem;
+
+  @include from(sm) { columns: 2; column-gap: 1.1rem; }
+  @include from(md) { columns: 3; column-gap: 1.25rem; }
+  @include from(lg) { columns: 4; column-gap: 1.4rem; }
+}
+
+// ── Item ──────────────────────────────────────────────────────────────────────
+
+.item {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin-bottom: 0.9rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: none;
+  text-align: left;
+
+  @include from(sm) { margin-bottom: 1.1rem; }
+  @include from(md) { margin-bottom: 1.25rem; }
+  @include from(lg) { margin-bottom: 1.4rem; }
+}
+
+.itemInner {
+  position: relative;
+  width: 100%;
+  // aspect-ratio set inline from JS — falls back to 0.8 (portrait-ish) before
+  // the natural ratio has been measured.
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-border) 50%, transparent);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+  // Skeleton fades out once ratio is known
+  &[data-ready="true"] .skeleton { opacity: 0; }
+
+  @include hover-only {
+    .item:hover & {
+      transform: translateY(-5px);
+      box-shadow:
+        0 24px 48px -16px rgba(0, 0, 0, 0.32),
+        0 0 0 1px color-mix(in srgb, var(--color-accent) 22%, transparent);
+    }
+
+    // Image zoom
+    .item:hover & .imageWrap { transform: scale(1.07); }
+
+    // Overlay fade-in
+    .item:hover & .overlay {
+      opacity: 1;
+    }
+
+    // Content slide-up
+    .item:hover & .overlayContent {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    // Expand icon scale-in
+    .item:hover & .overlayExpand {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+// ── Image ─────────────────────────────────────────────────────────────────────
+
+.imageWrap {
+  position: absolute;
+  inset: 0;
+  transform: scale(1);
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+// Each cycling layer is absolutely stacked — AnimatePresence crossfades them
+.imageLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  object-fit: cover;
+}
+
+// ── Sub-image dot indicators ──────────────────────────────────────────────────
+
+.dots {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-foreground) 40%, transparent);
+  transition: background 0.3s ease, transform 0.3s ease;
+
+  &[data-active="true"] {
+    background: var(--color-foreground);
+    transform: scale(1.35);
+  }
+}
+
+// ── Skeleton shimmer ──────────────────────────────────────────────────────────
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--color-surface);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-foreground) 6%, transparent) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+// ── Hover overlay — hidden by default, shown only on :hover via CSS ───────────
+// No Framer Motion variants involved here — this avoids the stagger-variant
+// conflict that was causing the overlay to be visible on page load.
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-background) 82%, transparent) 0%,
+    color-mix(in srgb, var(--color-background) 18%, transparent) 52%,
+    transparent 100%
+  );
+  pointer-events: none;
+
+  // Hidden by default — always, unconditionally
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.overlayContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+
+  // Starts slid down; CSS hover sibling rule above slides it up
+  transform: translateY(8px);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+.overlayLocation {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-foreground) 62%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.overlayTitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 480;
+  letter-spacing: -0.01em;
+  color: var(--color-foreground);
+  line-height: 1.2;
+}
+
+.overlayExpand {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 25%, transparent);
+  background: color-mix(in srgb, var(--color-background) 45%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--color-foreground);
+
+  // Starts scaled-down; CSS hover rule above scales it up
+  transform: scale(0.7);
+  opacity: 0;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease;
+}

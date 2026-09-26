@@ -30,7 +30,7 @@ export const RADIUS_SCALES: Record<ThemeState["radius"], { sm: string; md: strin
 export function getDefaultThemeState(): ThemeState {
   return {
     presetId: DEFAULT_PRESET_ID,
-    mode: "dark",
+    mode: "system",
     radius: "soft",
     custom: { ...DEFAULT_CUSTOM_TOKENS },
   };
@@ -148,7 +148,7 @@ export const THEME_BOOTSTRAP_SCRIPT = `
     var raw = localStorage.getItem(STORAGE_KEY);
     var state = raw ? JSON.parse(raw) : null;
     var preset = (state && state.presetId) || ${JSON.stringify(DEFAULT_PRESET_ID)};
-    var mode = (state && state.mode) || "dark";
+    var mode = (state && state.mode) || "system";
     var radius = (state && state.radius) || "soft";
     var resolvedMode = mode;
     if (mode === "system") {

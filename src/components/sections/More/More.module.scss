@@ -6,45 +6,332 @@
   border-top: 1px solid var(--color-border);
 }
 
+// ── Master grid ───────────────────────────────────────────────────────────────
+//
+// Single CSS grid: 2 equal columns.
+// Row 1: card01 | card02
+// Row 2: [card03 + wire + photoCard] spanning both columns
+//
+// At md+ the connected pair stays in one row.
+// Below sm everything stacks single column.
+
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
   gap: 1.25rem;
   margin-top: clamp(2.5rem, 6vw, 4rem);
 
   @include from(md) {
-    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
+  }
+
+  // Single column on mobile
+  @include until(sm) {
+    grid-template-columns: 1fr;
   }
 }
 
+// ── Solo cards (01, 02) — each occupy one cell ───────────────────────────────
+
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
   padding: 1.75rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+
+  @include hover-only {
+    &:hover {
+      border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+      .cardIcon { color: var(--color-accent); opacity: 1; }
+      .ordinal  { opacity: 0.06; }
+    }
+  }
 }
 
-.dash {
-  width: 1.5rem;
-  height: 1px;
-  background-color: var(--color-accent);
+.ordinal {
+  position: absolute;
+  top: -0.15em;
+  right: -0.05em;
+  font-family: var(--font-display);
+  font-size: 7rem;
+  font-weight: 480;
+  line-height: 1;
+  color: var(--color-foreground);
+  opacity: 0.04;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity var(--transition-normal);
+  letter-spacing: -0.04em;
+}
+
+.iconWrap {
+  margin-bottom: 1.5rem;
+}
+
+.cardIcon {
+  width: 44px;
+  height: 44px;
+  color: var(--color-muted);
+  opacity: 0.75;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
 }
 
 .label {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 480;
+  line-height: 1.2;
 }
 
 .note {
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.88rem;
+  line-height: 1.65;
   color: var(--color-muted);
 }
+
+// Coming soon chip
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-muted);
+    opacity: 0.6;
+  }
+}
+
+// Gallery chip — accent coloured
+.chipGallery {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+}
+
+// ── Connected pair — spans both grid columns ──────────────────────────────────
+
+.connectedPair {
+  grid-column: 1 / -1;        // span all columns in the master grid
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+
+  @include until(sm) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+  }
+}
+
+// ── Wire connector ────────────────────────────────────────────────────────────
+
+.wireWrap {
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // No padding — let the wire SVG fill vertically and centre itself
+  align-self: stretch;
+
+  @include until(sm) {
+    width: 100%;
+    height: 48px;
+    align-self: auto;
+  }
+}
+
+.wire {
+  display: block;
+  width: 100%;
+  height: 72px;       // fixed height — wire sag lives within this space
+  overflow: visible;
+
+  @include until(sm) {
+    width: 48px;
+    height: 100%;
+    transform: rotate(90deg);
+  }
+}
+
+// ── Photography card ──────────────────────────────────────────────────────────
+
+.photoCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, var(--color-border));
+  background-color: var(--color-surface);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 10%, transparent),
+    0 8px 28px -12px color-mix(in srgb, var(--color-accent) 16%, transparent);
+
+  @include hover-only {
+    &:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent),
+        0 18px 44px -14px color-mix(in srgb, var(--color-accent) 28%, transparent);
+
+      .previewFrame { opacity: 1; }
+      .previewFrame[data-pos="1"] { transform: rotate(-6deg) translate(-4px, -4px); }
+      .previewFrame[data-pos="2"] { transform: rotate(4deg)  translate(4px, -6px); }
+      .previewFrame[data-pos="3"] { transform: rotate(-3deg) translate(-2px, 4px); }
+      .previewFrame[data-pos="4"] { transform: rotate(5deg)  translate(6px, 2px); }
+      .galleryArrow  { transform: translate(3px, -3px); }
+      .photoCardGlow { opacity: 0.7; }
+    }
+  }
+}
+
+.photoCardGlow {
+  position: absolute;
+  inset: -24px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in srgb, var(--color-accent) 14%, transparent) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+  opacity: 0.35;
+  transition: opacity var(--transition-fast);
+  z-index: 0;
+}
+
+.photoPreview {
+  position: relative;
+  height: 100px;
+  background: color-mix(in srgb, var(--color-background) 60%, var(--color-surface) 40%);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 18%, var(--color-border));
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.previewFrame {
+  position: absolute;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
+  opacity: 0.6;
+  transition: transform 0.5s var(--ease-out), opacity var(--transition-fast);
+
+  &[data-pos="1"] { width: 44px; height: 60px; top: 14px; left: 14px; }
+  &[data-pos="2"] { width: 60px; height: 42px; top: 10px; left: 66px; }
+  &[data-pos="3"] { width: 40px; height: 54px; top: 24px; left: 134px; }
+  &[data-pos="4"] { width: 54px; height: 38px; top: 42px; left: 180px; }
+}
+
+.photoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.connectedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  opacity: 0.85;
+}
+
+.connectedDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--color-accent);
+  box-shadow: 0 0 5px 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  animation: dotpulse 2.2s ease-in-out infinite;
+}
+
+@keyframes dotpulse {
+  0%, 100% { opacity: 1;   box-shadow: 0 0 5px 1px color-mix(in srgb, var(--color-accent) 55%, transparent); }
+  50%       { opacity: 0.4; box-shadow: 0 0 9px 3px color-mix(in srgb, var(--color-accent) 25%, transparent); }
+}
+
+.galleryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.galleryArrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+// ── Footnote ──────────────────────────────────────────────────────────────────
 
 .footnote {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);

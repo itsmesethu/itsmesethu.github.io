@@ -47,12 +47,18 @@ export function ThemeModal() {
 
   useEffect(() => {
     if (!isModalOpen) return;
+
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
     };
     document.addEventListener("keydown", onKeyDown);
     panelRef.current?.focus();
-    return () => document.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
   }, [isModalOpen, closeModal]);
 
   useFocusTrap(panelRef, isModalOpen);
@@ -75,6 +81,7 @@ export function ThemeModal() {
             aria-labelledby="appearance-title"
             ref={panelRef}
             tabIndex={-1}
+            data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
             initial={{ opacity: 0, y: 24, scale: 0.96, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}

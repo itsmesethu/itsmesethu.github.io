@@ -50,3 +50,63 @@ export function ScrollRevealParagraph({ text, className }: ScrollRevealParagraph
     </p>
   );
 }
+
+interface ScrollRevealBlockProps {
+  paragraphs: string[];
+  paragraphClassName?: string;
+}
+
+/**
+ * Renders multiple paragraphs as a single scroll-reveal unit.
+ * All words across all paragraphs animate on a shared scroll progress
+ * tracked on the containing block — so they reveal together as one
+ * continuous reading experience rather than paragraph-by-paragraph.
+ */
+export function ScrollRevealBlock({ paragraphs, paragraphClassName }: ScrollRevealBlockProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.85", "end 0.6"],
+  });
+
+  // Flatten all words across all paragraphs with paragraph boundaries
+  const allWords: { word: string; paraIndex: number }[] = [];
+  for (let p = 0; p < paragraphs.length; p++) {
+    const words = paragraphs[p].split(" ");
+    for (const word of words) {
+      allWords.push({ word, paraIndex: p });
+    }
+  }
+
+  const total = allWords.length;
+  let wordCursor = 0;
+
+  return (
+    <div ref={ref}>
+      {paragraphs.map((para, pIdx) => {
+        const words = para.split(" ");
+        const paraStart = wordCursor;
+        wordCursor += words.length;
+
+        return (
+          <p key={pIdx} className={paragraphClassName}>
+            {words.map((word, wIdx) => {
+              const globalIdx = paraStart + wIdx;
+              const start = globalIdx / total;
+              const end = Math.min(1, (globalIdx + 1) / total + 0.02);
+              return (
+                <Word
+                  key={`${pIdx}-${wIdx}-${word}`}
+                  progress={scrollYProgress}
+                  range={[start, end]}
+                >
+                  {word}
+                </Word>
+              );
+            })}
+          </p>
+        );
+      })}
+    </div>
+  );
+}

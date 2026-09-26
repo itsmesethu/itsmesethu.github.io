@@ -13,6 +13,12 @@
   transition: padding var(--transition-normal), background-color var(--transition-normal),
     border-color var(--transition-normal);
   border-bottom: 1px solid transparent;
+  will-change: transform, opacity;
+
+  // Let mouse events fall through when header is hidden
+  &[data-hidden="true"] {
+    pointer-events: none;
+  }
 
   &[data-scrolled="true"] {
     padding-block: 0.9rem;
@@ -23,18 +29,19 @@
 }
 
 .logo {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--color-foreground);
-  padding: 0.5rem 0.7rem;
+  padding: 0.25rem;
   border-radius: var(--radius-sm);
-  transition: color var(--transition-fast), opacity var(--transition-fast);
+  transition: color var(--transition-fast), opacity var(--transition-fast),
+    transform var(--transition-fast);
 
   @include hover-only {
     &:hover {
       color: var(--color-accent);
+      transform: scale(1.08);
     }
   }
 }

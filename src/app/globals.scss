@@ -64,3 +64,44 @@ main {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+// ─── Premium scrollbar ──────────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-muted) 35%, transparent);
+  border-radius: 999px;
+  transition: background var(--transition-fast);
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  }
+
+  &:active {
+    background: var(--color-accent);
+  }
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+// Firefox
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-muted) 35%, transparent) transparent;
+}
+
+// ── Fullscreen photo preview — hide nav beneath the overlay ─────────────────
+// When data-fs="1" is on <html>, override --z-nav so the navigation drops
+// below the fullscreen overlay (z-index 160) without touching module CSS.
+html[data-fs="1"] {
+  --z-nav: -1;
+}

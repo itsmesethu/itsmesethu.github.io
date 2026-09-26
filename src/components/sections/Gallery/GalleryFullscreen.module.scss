@@ -1,0 +1,199 @@
+@use "../../../styles/mixins" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal) + 10);
+  background: color-mix(in srgb, var(--color-background) 96%, transparent);
+  backdrop-filter: blur(28px) saturate(110%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  cursor: zoom-out;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 1280px;
+  height: 100%;
+  max-height: 800px;
+  cursor: default;
+
+  @include from(md) {
+    grid-template-columns: 60fr 40fr;
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+}
+
+// ── Image side ────────────────────────────────────────────────────────────────
+
+.imageSide {
+  position: relative;
+  overflow: hidden;
+  height: 52%;
+
+  @include from(md) {
+    height: 100%;
+  }
+}
+
+.imageWrap {
+  position: absolute;
+  inset: 0;
+}
+
+// Each cycling sub-image layer stacks absolutely inside .imageWrap
+.imageLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  object-fit: contain;
+}
+
+// ── Sub-image dot indicators ──────────────────────────────────────────────────
+
+.subDots {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.subDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-foreground) 35%, transparent);
+  transition: background 0.3s ease, transform 0.3s ease;
+
+  &[data-active="true"] {
+    background: var(--color-foreground);
+    transform: scale(1.4);
+  }
+}
+
+// ── Info side ─────────────────────────────────────────────────────────────────
+
+.infoSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+  padding-top: 1.5rem;
+
+  @include from(md) {
+    padding-top: 0;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.locationDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 480;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+}
+
+.description {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--color-muted);
+  max-width: 40ch;
+}
+
+// ── Footer — counter + hint ───────────────────────────────────────────────────
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.counter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  opacity: 0.55;
+  text-align: right;
+
+  @include until(sm) {
+    display: none;
+  }
+}
+
+// ── Close icon (symbolic — same click-anywhere handler) ──────────────────────
+
+.closeIcon {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-foreground) 20%, transparent);
+  background: color-mix(in srgb, var(--color-background) 60%, transparent);
+  backdrop-filter: blur(8px);
+
+  i {
+    position: absolute;
+    width: 12px;
+    height: 1.2px;
+    background: var(--color-foreground);
+    border-radius: 2px;
+
+    &:first-child { transform: rotate(45deg); }
+    &:last-child  { transform: rotate(-45deg); }
+  }
+}

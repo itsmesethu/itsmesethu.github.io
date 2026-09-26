@@ -163,9 +163,9 @@ export const PRESET_ORDER: PresetId[] = [
   "custom",
 ];
 
-export const DEFAULT_PRESET_ID: PresetId = "obsidian";
-export const DEFAULT_MODE = "dark";
+export const DEFAULT_PRESET_ID: PresetId = "editorial";
+export const DEFAULT_MODE = "system";
 
 export const DEFAULT_CUSTOM_TOKENS: ThemeTokens = {
-  ...THEME_PRESETS.obsidian.dark,
+  ...THEME_PRESETS.editorial.dark,
 };

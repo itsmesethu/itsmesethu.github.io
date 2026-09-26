@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, animate } from "motion/react";
 import { useEffect, useState } from "react";
 import { useIntro } from "@/components/layout/IntroContext";
+import { LogoMark } from "@/components/ui/LogoMark";
 import styles from "./Preloader.module.scss";
 
 export function Preloader() {
@@ -46,7 +47,7 @@ export function Preloader() {
           }}
         >
           <div className={styles.mark}>
-            <span className={styles.markText}>SR</span>
+            <LogoMark size={96} />
           </div>
           <div className={styles.counter}>
             <span>{progress}</span>

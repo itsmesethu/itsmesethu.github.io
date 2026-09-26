@@ -17,6 +17,7 @@
   max-width: 460px;
   max-height: min(720px, 88vh);
   overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
   background-color: var(--color-background-elevated);

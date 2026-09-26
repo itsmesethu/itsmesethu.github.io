@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { portfolioData } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ScrollRevealParagraph } from "@/components/ui/ScrollRevealParagraph";
+import { ScrollRevealBlock } from "@/components/ui/ScrollRevealParagraph";
 import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { fadeUp, viewportOnce } from "@/lib/motion/variants";
 import styles from "./About.module.scss";
@@ -21,12 +21,12 @@ export function About() {
 
         <div className={styles.body}>
           <div className={styles.paragraphs}>
-            {paragraphs.map((para, i) =>
-              reducedMotion ? (
+            {reducedMotion ? (
+              paragraphs.map((para, i) => (
                 <p key={i} className={styles.paragraph}>{para}</p>
-              ) : (
-                <ScrollRevealParagraph key={i} text={para} className={styles.paragraph} />
-              )
+              ))
+            ) : (
+              <ScrollRevealBlock paragraphs={paragraphs} paragraphClassName={styles.paragraph} />
             )}
           </div>
 

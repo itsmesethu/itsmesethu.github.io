@@ -3,14 +3,14 @@
     "name": "Sethu",
     "title": "Frontend Developer",
     "greeting": "Hey, there",
-    "resumePath": "/sethu_resume.pdf",
-    "resumeDownloadName": "Sethu_Resume.pdf",
+    "resumePath": "/Sethuraman_resume.pdf",
+    "resumeDownloadName": "Sethuraman_Resume.pdf",
     "email": "sethuraman0709@gmail.com",
     "emailSubject": "Let's Connect",
     "emailBody": "Hi Sethu,",
     "socialLinks": {
       "linkedin": "https://www.linkedin.com/in/sethuraman-m",
-      "instagram": "https://www.instagram.com/saturn.79?igsh=dGprM3UzMTdnN2w1"
+      "instagram": "https://www.instagram.com/saturn7n"
     },
     "navigation": [
       { "label": "SR", "href": "", "isTop": true },
@@ -58,6 +58,11 @@
   "projects": {
     "title": "My Projects",
     "list": [
+      {
+        "name": "PepsiCo Global Concentrate Sales",
+        "company": "(PGCS)",
+        "description": "A large-scale enterprise web platform supporting PepsiCo's global concentrate sales operations, designed to streamline bottler management, product visibility, and ordering workflows with a strong focus on scalability, security, and performance.\nDeveloped frontend applications using React.js for internal tools and Next.js for customer-facing portals, leveraging AI-assisted development tools to improve development productivity while implementing role-based access, data-driven dashboards, smooth navigation across complex business workflows, and RESTful API integrations for real-time data exchange.\nImplemented enterprise-grade authentication and authorization using Okta, ensuring secure SSO and controlled access aligned with PepsiCo's security standards, and integrations to support end-to-end operational flows."
+      },
       {
         "name": "Custom - Ecommerce",
         "company": "@ Nova Prime Solutions",

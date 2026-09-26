@@ -9,6 +9,7 @@ import { useIntro } from "@/components/layout/IntroContext";
 import { scrollToTarget } from "@/lib/lenisStore";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useCursor } from "@/components/layout/CursorContext";
+import { LogoMark } from "@/components/ui/LogoMark";
 import styles from "./Navigation.module.scss";
 
 const links = portfolioData.hero.navigation.filter((item) => !item.isTop);
@@ -20,16 +21,52 @@ export function Navigation() {
   const { setCursor, resetCursor } = useCursor();
   const activeId = useActiveSection(sectionIds);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
+  const hideTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useFocusTrap(mobileMenuRef, menuOpen);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const HIDE_THRESHOLD = 80;   // must scroll at least this far before hiding kicks in
+    const SCROLL_DELTA = 6;      // minimum downward movement per event to trigger hide
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+
+      if (y < HIDE_THRESHOLD) {
+        // Always visible near the top
+        setHidden(false);
+      } else if (y > lastScrollY.current + SCROLL_DELTA) {
+        // Scrolling down — hide
+        setHidden(true);
+      } else if (y < lastScrollY.current - 2) {
+        // Scrolling up even a little — reveal
+        setHidden(false);
+      }
+
+      lastScrollY.current = y;
+    };
+
+    // Reveal when mouse enters the top 56px of the viewport
+    const onMouseMove = (e: MouseEvent) => {
+      if (e.clientY < 56) {
+        setHidden(false);
+      }
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("mousemove", onMouseMove);
+      if (hideTimeout.current) clearTimeout(hideTimeout.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -57,7 +94,9 @@ export function Navigation() {
     scrollToTarget(href);
   };
 
-  const visible = phase === "revealed";
+  const introVisible = phase === "revealed";
+  // Never hide while mobile menu is open or during intro
+  const navHidden = introVisible && hidden && !menuOpen;
 
   const navPointerProps = useMemo(
     () => ({
@@ -72,9 +111,20 @@ export function Navigation() {
       <motion.header
         className={styles.nav}
         data-scrolled={scrolled}
+        data-hidden={navHidden}
         initial={{ opacity: 0, y: -24 }}
-        animate={visible ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        animate={
+          !introVisible
+            ? {}
+            : navHidden
+            ? { opacity: 0, y: -80 }
+            : { opacity: 1, y: 0 }
+        }
+        transition={{
+          duration: navHidden ? 0.4 : 0.65,
+          ease: [0.16, 1, 0.3, 1],
+          delay: introVisible && !navHidden && !scrolled ? 0.15 : 0,
+        }}
       >
         <button
           type="button"
@@ -83,7 +133,7 @@ export function Navigation() {
           aria-label="Back to top"
           {...navPointerProps}
         >
-          SR
+          <LogoMark />
         </button>
 
         <nav className={styles.links} aria-label="Primary">
@@ -192,3 +242,5 @@ function ThemeGlyph() {
     </svg>
   );
 }
+
+

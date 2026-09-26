@@ -94,6 +94,54 @@
   opacity: 0.6;
 }
 
+.edgeLine {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  fill: none;
+}
+
+.nodeAccent {
+  fill: var(--color-accent);
+  opacity: 0.85;
+}
+
+.nodeMid {
+  fill: var(--color-accent);
+  opacity: 0.45;
+  stroke: var(--color-accent);
+  stroke-width: 1;
+}
+
+.nodeLeaf {
+  fill: var(--color-muted);
+  opacity: 0.45;
+}
+
+.pulseRing {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.shieldIcon {
+  fill: var(--color-accent-foreground);
+  opacity: 0.9;
+}
+
+.phoneFaint {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1.5;
+}
+
+.headOutline {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 1;
+  opacity: 0.3;
+}
+
 .badge {
   position: absolute;
   bottom: 0.85rem;
