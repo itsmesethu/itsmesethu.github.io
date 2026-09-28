@@ -43,9 +43,11 @@
   max-width: 42rem;
 }
 
-:global(.scroll-reveal-word) {
-  color: var(--color-foreground);
+.word {
+  display: inline;
 }
+
+
 
 .focusList {
   display: flex;

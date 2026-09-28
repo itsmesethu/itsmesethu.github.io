@@ -3,15 +3,11 @@
 import { motion } from "motion/react";
 import { portfolioData } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ScrollRevealBlock } from "@/components/ui/ScrollRevealParagraph";
-import { useMediaQuery } from "@/lib/hooks/useMediaQuery";
-import { fadeUp, viewportOnce } from "@/lib/motion/variants";
+import { fadeUp, viewportOnce, EASE_EXPO } from "@/lib/motion/variants";
 import styles from "./About.module.scss";
 
 export function About() {
   const { about } = portfolioData;
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-
   const paragraphs = about.description.split("\n\n").filter(Boolean);
 
   return (
@@ -21,13 +17,43 @@ export function About() {
 
         <div className={styles.body}>
           <div className={styles.paragraphs}>
-            {reducedMotion ? (
-              paragraphs.map((para, i) => (
-                <p key={i} className={styles.paragraph}>{para}</p>
-              ))
-            ) : (
-              <ScrollRevealBlock paragraphs={paragraphs} paragraphClassName={styles.paragraph} />
-            )}
+            {paragraphs.map((para, pIdx) => {
+              const words = para.split(" ");
+              return (
+                <motion.p
+                  key={pIdx}
+                  className={styles.paragraph}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-5% 0% -5% 0%" }}
+                  variants={{
+                    visible: {
+                      transition: {
+                        staggerChildren: 0.04,
+                        delayChildren: pIdx * 0.15,
+                      },
+                    },
+                  }}
+                >
+                  {words.map((word, wIdx) => (
+                    <motion.span
+                      key={`${pIdx}-${wIdx}`}
+                      className={styles.word}
+                      variants={{
+                        hidden: { opacity: 0, scale: 0.95 },
+                        visible: {
+                          opacity: 1,
+                          scale: 1,
+                          transition: { duration: 0.5, ease: EASE_EXPO },
+                        },
+                      }}
+                    >
+                      {word}{" "}
+                    </motion.span>
+                  ))}
+                </motion.p>
+              );
+            })}
           </div>
 
           <motion.div

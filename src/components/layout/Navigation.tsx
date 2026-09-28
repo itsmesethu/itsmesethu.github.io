@@ -40,8 +40,8 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  // mobile sub-panel: null = main menu, "more" = more sub-panel
-  const [mobilePanel, setMobilePanel] = useState<"main" | "more">("main");
+  // mobile accordion: whether "More" is expanded
+  const [moreAccordionOpen, setMoreAccordionOpen] = useState(false);
   // desktop More tray
   const [moreTrayOpen, setMoreTrayOpen] = useState(false);
   const moreTrayTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -53,9 +53,9 @@ export function Navigation() {
 
   useFocusTrap(mobileMenuRef, menuOpen);
 
-  // Reset mobile panel when menu closes
+  // Reset accordion when menu closes
   useEffect(() => {
-    if (!menuOpen) setMobilePanel("main");
+    if (!menuOpen) setMoreAccordionOpen(false);
   }, [menuOpen]);
 
   // Scroll hide / reveal
@@ -90,10 +90,19 @@ export function Navigation() {
     };
   }, []);
 
-  // Body scroll lock while menu open
+  // Body + HTML scroll lock while menu open
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (menuOpen) {
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    } else {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+    };
   }, [menuOpen]);
 
   // Escape key closes menu
@@ -290,9 +299,6 @@ export function Navigation() {
                           onMouseEnter={() => setCursor("hover")}
                           onMouseLeave={resetCursor}
                         >
-                          <span className={styles.trayLinkIcon}>
-                            <GalleryIcon />
-                          </span>
                           <span className={styles.trayLinkText}>
                             <span className={styles.trayLinkLabel}>{sub.label}</span>
                             <span className={styles.trayLinkDesc}>Photography collection</span>
@@ -349,138 +355,118 @@ export function Navigation() {
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.55, ease: [0.19, 1, 0.22, 1] }}
           >
-            {/* Inner sliding panels — overflow hidden clips them */}
-            <div className={styles.mobilePanels}>
-
-              {/* ── Main panel ─────────────────────────────────────────── */}
-              <motion.div
-                className={styles.mobilePanel}
-                animate={{ x: mobilePanel === "main" ? "0%" : "-100%" }}
-                transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
+            <div className={styles.mobileInner}>
+              <motion.ul
+                className={styles.mobileList}
+                initial="hidden"
+                animate="visible"
+                variants={{
+                  visible: { transition: { staggerChildren: 0.055, delayChildren: 0.12 } },
+                }}
               >
-                <motion.ul
-                  className={styles.mobileList}
-                  initial="hidden"
-                  animate="visible"
-                  variants={{
-                    visible: { transition: { staggerChildren: 0.055, delayChildren: 0.12 } },
-                  }}
-                >
-                  {primaryLinks.map((item) => {
-                    const id = item.href.replace("#", "");
-                    const isActive = effectiveActiveId === id;
-                    const href = isHomePage ? item.href : `/${item.href}`;
-                    return (
-                      <motion.li
-                        key={item.label}
-                        variants={{
-                          hidden: { opacity: 0, y: 20 },
-                          visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
-                        }}
-                      >
-                        <Link
-                          href={href}
-                          data-active={isActive}
-                          onClick={() => handleNavigate(item.href)}
-                        >
-                          {item.label}
-                        </Link>
-                      </motion.li>
-                    );
-                  })}
-
-                  {/* More — triggers sub-panel; show active indicator when on a More sub-page */}
-                  {moreLink && (
+                {/* Primary links */}
+                {primaryLinks.map((item) => {
+                  const id = item.href.replace("#", "");
+                  const isActive = effectiveActiveId === id;
+                  const href = isHomePage ? item.href : `/${item.href}`;
+                  return (
                     <motion.li
+                      key={item.label}
                       variants={{
                         hidden: { opacity: 0, y: 20 },
                         visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
                       }}
                     >
-                      <button
-                        type="button"
-                        className={styles.mobileMoreBtn}
-                        data-active={isMoreActive}
-                        onClick={() => setMobilePanel("more")}
+                      <Link
+                        href={href}
+                        data-active={isActive}
+                        onClick={() => handleNavigate(item.href)}
                       >
-                        {moreLink.label}
-                        <span className={styles.mobileMoreArrow}>→</span>
-                      </button>
+                        {item.label}
+                      </Link>
                     </motion.li>
-                  )}
-                </motion.ul>
+                  );
+                })}
 
-                <button
-                  type="button"
-                  className={styles.mobileThemeButton}
-                  onClick={() => { setMenuOpen(false); openModal(); }}
-                >
-                  Appearance
-                </button>
-              </motion.div>
-
-              {/* ── More sub-panel ─────────────────────────────────────── */}
-              <motion.div
-                className={`${styles.mobilePanel} ${styles.mobilePanelSub}`}
-                animate={{ x: mobilePanel === "more" ? "0%" : "100%" }}
-                transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
-                aria-hidden={mobilePanel !== "more"}
-              >
-                {/* Back button */}
-                <button
-                  type="button"
-                  className={styles.mobileBackBtn}
-                  onClick={() => setMobilePanel("main")}
-                >
-                  <span className={styles.mobileBackArrow}>←</span>
-                  Back
-                </button>
-
-                <motion.ul
-                  className={styles.mobileSubList}
-                  initial="hidden"
-                  animate={mobilePanel === "more" ? "visible" : "hidden"}
-                  variants={{
-                    visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
-                  }}
-                >
-                  {moreSubLinks.map((sub) => {
-                    const isCurrentPage = activeTrayHref === sub.href;
-                    return (
-                      <motion.li
-                        key={sub.label}
-                        variants={{
-                          hidden: { opacity: 0, x: 20 },
-                          visible: { opacity: 1, x: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } },
-                        }}
+                {/* More — accordion toggle */}
+                {moreLink && (
+                  <motion.li
+                    className={styles.mobileMoreItem}
+                    variants={{
+                      hidden: { opacity: 0, y: 20 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className={styles.mobileMoreBtn}
+                      data-active={isMoreActive}
+                      data-open={moreAccordionOpen}
+                      aria-expanded={moreAccordionOpen}
+                      onClick={() => setMoreAccordionOpen((v) => !v)}
+                    >
+                      {moreLink.label}
+                      <motion.span
+                        className={styles.mobileMoreChevron}
+                        animate={{ rotate: moreAccordionOpen ? 180 : 0 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        aria-hidden="true"
                       >
-                        <Link
-                          href={isCurrentPage ? "#" : sub.href}
-                          className={styles.mobileSubLink}
-                          data-active={isCurrentPage}
-                          aria-current={isCurrentPage ? "page" : undefined}
-                          onClick={(e) => {
-                            if (isCurrentPage) e.preventDefault();
-                            setMenuOpen(false);
-                          }}
-                        >
-                          <span className={styles.mobileSubLinkIcon}>
-                            <GalleryIcon />
-                          </span>
-                          <span className={styles.mobileSubLinkText}>
-                            <span className={styles.mobileSubLinkLabel}>{sub.label}</span>
-                            <span className={styles.mobileSubLinkDesc}>Photography collection</span>
-                          </span>
-                          {isCurrentPage && (
-                            <span className={styles.mobileSubLinkCurrentDot} aria-hidden="true" />
-                          )}
-                        </Link>
-                      </motion.li>
-                    );
-                  })}
-                </motion.ul>
-              </motion.div>
+                        <ChevronIcon open={false} />
+                      </motion.span>
+                    </button>
 
+                    {/* Inline accordion sub-list */}
+                    <AnimatePresence initial={false}>
+                      {moreAccordionOpen && (
+                        <motion.ul
+                          className={styles.mobileAccordionList}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                          {moreSubLinks.map((sub) => {
+                            const isCurrentPage = activeTrayHref === sub.href;
+                            return (
+                              <motion.li
+                                key={sub.label}
+                                initial={{ opacity: 0, x: -8 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.25, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                              >
+                                <Link
+                                  href={isCurrentPage ? "#" : sub.href}
+                                  className={styles.mobileAccordionLink}
+                                  data-active={isCurrentPage}
+                                  aria-current={isCurrentPage ? "page" : undefined}
+                                  onClick={(e) => {
+                                    if (isCurrentPage) e.preventDefault();
+                                    setMenuOpen(false);
+                                  }}
+                                >
+                                  <span>{sub.label}</span>
+                                  {isCurrentPage && (
+                                    <span className={styles.mobileAccordionDot} aria-hidden="true" />
+                                  )}
+                                </Link>
+                              </motion.li>
+                            );
+                          })}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </motion.li>
+                )}
+              </motion.ul>
+
+              <button
+                type="button"
+                className={styles.mobileThemeButton}
+                onClick={() => { setMenuOpen(false); openModal(); }}
+              >
+                Appearance
+              </button>
             </div>
           </motion.div>
         )}
@@ -514,17 +500,6 @@ function ChevronIcon({ open }: { open: boolean }) {
     >
       <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
     </motion.svg>
-  );
-}
-
-function GalleryIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <rect x="1" y="1" width="5.2" height="5.2" rx="1" stroke="currentColor" strokeWidth="1.1" />
-      <rect x="7.8" y="1" width="5.2" height="5.2" rx="1" stroke="currentColor" strokeWidth="1.1" />
-      <rect x="1" y="7.8" width="5.2" height="5.2" rx="1" stroke="currentColor" strokeWidth="1.1" />
-      <rect x="7.8" y="7.8" width="5.2" height="5.2" rx="1" stroke="currentColor" strokeWidth="1.1" />
-    </svg>
   );
 }
 

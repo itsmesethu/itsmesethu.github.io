@@ -125,16 +125,6 @@ export function Hero() {
           </div>
         </motion.div>
       </motion.div>
-
-      <motion.div
-        className={styles.scrollHint}
-        initial={{ opacity: 0 }}
-        animate={visible ? { opacity: 1 } : {}}
-        transition={{ duration: 0.8, delay: 1.6 }}
-      >
-        <span className={styles.scrollLine} />
-        <span className={styles.scrollLabel}>Scroll</span>
-      </motion.div>
     </section>
   );
 }

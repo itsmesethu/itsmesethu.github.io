@@ -23,7 +23,7 @@
   },
   "about": {
     "title": "About me",
-    "description": "I'm a Frontend Developer who cares deeply about the craft — the kind of detail that makes an interface feel effortless rather than just functional. Currently at Nova Prime Solutions, I build production-grade web applications using React, Next.js, and TypeScript, with a focus on performance, clean architecture, and pixel-level precision.\n\nI got into tech because I wanted to make things people actually enjoy using. That drive pushes me to write code that's not just correct, but considered — from the way components are structured to the way animations feel on scroll. I've worked across the full frontend stack: complex UI systems, third-party integrations like Stripe and Google Maps, real-time data flows, and React Native mobile apps.\n\nOutside of work, I explore machine learning, dabble in Unity, and keep a close eye on design trends. I'm always looking for the intersection where engineering meets great design."
+    "description": "I'm a Frontend Developer who believes great software is built on the intersection of thoughtful design and solid engineering. I obsess over the small details — how a button feels, how data flows, how a page loads — because those details compound into experiences people actually enjoy using.\n\nWhen I'm not shipping features, I'm exploring machine learning, tinkering with game engines, or studying how the best digital products are built. I'm always learning, always building, always pushing toward better."
   },
   "experience": {
     "title": "My Experience",
