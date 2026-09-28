@@ -42,6 +42,7 @@ export interface ProjectItem {
   name: string;
   company: string;
   description: string;
+  skills?: string[];
 }
 
 export interface ProjectsData {

@@ -89,7 +89,7 @@ export function GalleryPage() {
         transition={{ duration: 0.6 }}
       >
         <p className={styles.footerNote}>
-          Shot on iPhone · all photographs are personal and unedited
+          Shot on Mobile · all photographs are personal and doesn't have any copyrighted contents.
         </p>
       </motion.div>
 

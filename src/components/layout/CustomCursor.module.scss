@@ -1,37 +1,41 @@
-.cursor {
+// Shared positioning for both cursor elements
+%cursor-base {
   position: fixed;
   top: 0;
   left: 0;
   z-index: var(--z-cursor);
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  // translate(-50%, -50%) is applied via transform in the style prop alongside x/y
+  translate: -50% -50%;
   will-change: transform;
 }
 
+// ── Lagging hollow ring ───────────────────────────────────────────────────────
 .ring {
+  @extend %cursor-base;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  border: 1.2px solid color-mix(in srgb, var(--color-foreground) 45%, transparent);
+  background: transparent;
+  transition: border-color var(--transition-theme);
+}
+
+// ── Precise snap dot ─────────────────────────────────────────────────────────
+.dot {
+  @extend %cursor-base;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background-color: var(--color-foreground);
   transition: background-color var(--transition-theme);
 }
 
-.cursor[data-variant="default"] .ring {
-  background-color: var(--color-foreground);
-}
-
-.cursor[data-variant="hover"] .ring,
-.cursor[data-variant="view"] .ring,
-.cursor[data-variant="external"] .ring,
-.cursor[data-variant="drag"] .ring {
-  background-color: color-mix(in srgb, var(--color-accent) 88%, transparent);
-  mix-blend-mode: normal;
-}
-
+// ── Label inside ring (drag / view states) ───────────────────────────────────
 .label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--color-accent-foreground);

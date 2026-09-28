@@ -2,11 +2,22 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { EASE_EXPO } from "@/lib/motion/variants";
+import { lenisStore } from "@/lib/lenisStore";
 
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+
+  useEffect(() => {
+    // Reset scroll to top when pathname changes
+    const lenis = lenisStore.instance;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
 
   return (
     <AnimatePresence mode="wait" initial={false}>
