@@ -5,26 +5,43 @@ on:
   push:
     branches:
       - main
+
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   sync:
+    name: Sync to GitHub.io
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout the main portfolio repository
       - name: Checkout Main Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
+      # 2. Sync the code to GitHub Pages repository
       - name: Push to GitHub Pages Repository
         env:
           GH_TOKEN: ${{ secrets.GH_PAGES_TOKEN }}
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "Error: GH_PAGES_TOKEN secret is missing."
+            exit 1
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git remote add pages \
-            https://x-access-token:${GH_TOKEN}@github.com/itsmesethu/itsmesethu.github.io.git
+            "https://x-access-token:${GH_TOKEN}@github.com/itsmesethu/itsmesethu.github.io.git"
 
           git push pages HEAD:main --force
+
+      # 3. Confirm successful sync
+      - name: Sync Complete
+        run: echo "Successfully synced my-new-portfolio to itsmesethu.github.io!"
